@@ -1,7 +1,7 @@
 ////----------------------------------------//
 ///SuperDepth3D Sentinel Profile Automation///
 //----------------------------------------////
-// Sentinel v1.0.1
+// Sentinel v1.0.2
 //---------------------------------------SENTINEL----------------------------------------//
 // Overwatch covers the position and Recon scouts ahead. Sentinel holds the post and     //
 // stands watch over the Generic Depth Mod Add-on for as long as the game runs.          //
@@ -189,7 +189,7 @@
 //   Auto pins the wrong clear; you read the number off the clear list in the overlay.
 //
 // WDepthDetectionMode=                     // Weapon hand (WDEPTH) detection
-//                                          //   0 Off | 1 Auto (live capture)
+//                                          //   0 Off | 1 Auto (live capture) | 3 Auto (hand before clear)
 // WDepthWeaponLarger=                      // Weapon has MORE vertices than the world (flip for strange games)
 //                                          //   0 off | 1 on - only if the weapon has MORE vertices than the world
 // WDepthManualOverride=                    // Enable manual weapon clear override
@@ -476,11 +476,11 @@ PrioritizeIndirectDrawcallsHigh=1
 IgnoreIndirectDrawcallsZero=1
 
 [0xD14A39CF]
-Game=Crimson Desert
+Game=Crimson Desert (Fix Frame Gen in the future)
 FilterFormat=6
 UseAspectRatioHeuristics=2
-PrioritizeIndirectDrawcallsLow=1
 DisableRestrictions=1
+MergePooledBuffers=1
 
 [0x45C250C6]
 Game=Dying Light 2 | Dying Light: The Beast (id 1 of 2)
@@ -714,3 +714,48 @@ SkipSquareBuffers=1
 [0xBC87F566]
 Game=Kingdom Hearts III
 DepthAutoFitHoldLarger=1
+
+[0x854F40DF]
+Game=DOOM: The Dark Ages
+FilterFormat=3
+UseAspectRatioHeuristics=2
+IgnoreUnusableBufferInList=1
+
+[0x2AB9ECF9]
+Game=System Shock Remake
+DisableRestrictions=1
+DepthCopyBeforeClears=1
+MergePooledBuffers=1
+DepthAutoFit=1
+DepthAutoFitHoldLarger=1
+
+[0xDF6C99A6]
+Game=Trackmania 2020
+DisableRestrictions=1
+FilterFormat=6
+UseAspectRatioHeuristics=2
+IgnoreUnusableBufferInList=1
+SkipSquareBuffers=1
+AvoidHighVertices=1
+AvoidHighDrawcalls=1
+
+[0xBF757E3A]
+Game=Return to Castle Wolfenstein
+DepthAutoFit=0
+
+[0xFF0C84A3]
+Game=Red Dead Redemption
+DisableRestrictions=1
+MergePooledBuffers=1
+
+[0xD561D0D6]
+Game=Bonehold
+DepthCopyBeforeClears=1
+WDepthDetectionMode=3
+
+[0x6F98E6B8]
+Game=Mortal Sin
+DepthCopyBeforeClears=1
+DisableRestrictions=1
+WDepthDetectionMode=1
+WDepthWeaponLarger=1
