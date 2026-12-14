@@ -1,7 +1,7 @@
 ////----------------------------------------//
 ///SuperDepth3D Overwatch Automation Header///
 //----------------------------------------////
-#define OVERWATCH "Overwatch v5.1.2\n"
+#define OVERWATCH "Overwatch v5.1.3\n"
 //---------------------------------------OVERWATCH---------------------------------------//
 // If you are reading this stop. Go away and never look back. From this point on if you  //
 // still think it's is worth looking at this..... Then no one can save you or your soul. //
@@ -1797,7 +1797,7 @@ static const int Temp_Smart_Convergence_D = 0;          //Temp Bool for Smart Co
 	//#define PLS 3                                 // Performance Level Selection
 
 	#define DF_Z 0.25                               // Set the Balance
-	//#define DL_Y 0.25                             // De-Artifact only works on some view modes and costs performance
+	#define DL_Y -1.0                               // De-Artifact only works on some view modes and costs performance
 	//#define DB_Y 0.50                             // Affects De-Artifact, -1 to 1. Leave at 0 most of the time; 1 takes depth into account
 	//#define DL_Z -0.25                            // Compat Power
 	// May turn this on all the time in InfiColor Mode

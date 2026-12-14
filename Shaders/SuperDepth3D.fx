@@ -1,7 +1,7 @@
 	////----------------//
 	///**SuperDepth3D**///
 	//----------------////
-	#define SD3D "MeshWarp3D v6.1.0\n" 
+	#define SD3D "MeshWarp3D v6.1.1\n" 
 	//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	//* Depth Map Based 3D post-process shader
 	//* For Reshade 5.0+
@@ -4591,12 +4591,14 @@ uniform int SuperDepth3D <
 		else
 		{
 			float2 o = 0.25 * Tb;
-			float4 q = float4(tex2Dlod(DepthBuffer, float4(tc + float2(-o.x, -o.y), 0, 0)).x,
-	                          tex2Dlod(DepthBuffer, float4(tc + float2( o.x, -o.y), 0, 0)).x,
-	                          tex2Dlod(DepthBuffer, float4(tc + float2(-o.x,  o.y), 0, 0)).x,
-	                          tex2Dlod(DepthBuffer, float4(tc + float2( o.x,  o.y), 0, 0)).x);
-			//Reversed depth has near at one.
-			z = Depth_Map == 1 ? max(max(q.x, q.y), max(q.z, q.w)) : min(min(q.x, q.y), min(q.z, q.w));
+			//One tap at a time, keeping only the nearest so far. Reversed depth has near at one.
+			z = tex2Dlod(DepthBuffer, float4(tc + float2(-o.x, -o.y), 0, 0)).x;
+			float t = tex2Dlod(DepthBuffer, float4(tc + float2( o.x, -o.y), 0, 0)).x;
+			z = Depth_Map == 1 ? max(z, t) : min(z, t);
+			t = tex2Dlod(DepthBuffer, float4(tc + float2(-o.x,  o.y), 0, 0)).x;
+			z = Depth_Map == 1 ? max(z, t) : min(z, t);
+			t = tex2Dlod(DepthBuffer, float4(tc + float2( o.x,  o.y), 0, 0)).x;
+			z = Depth_Map == 1 ? max(z, t) : min(z, t);
 		}
 		return z;
 	}
