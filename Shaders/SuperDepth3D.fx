@@ -1,7 +1,7 @@
 	////----------------//
 	///**SuperDepth3D**///
 	//----------------////
-	#define SD3D "MeshWarp3D v6.1.1\n" 
+	#define SD3D "MeshWarp3D v6.1.2\n" 
 	//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	//* Depth Map Based 3D post-process shader
 	//* For Reshade 5.0+
@@ -5403,9 +5403,11 @@ uniform int SuperDepth3D <
 
 		// Fade in toggle.
 		float CallFT = 1.0 - exp(-Fade_Time / ZPD_BnF); // exp2 would be even slower
-		//The ZPD kept drops and eases back at the Transition speed.
+		//The ZPD kept follows 4 times quicker, so the trigger's fade alone sets the Transition speed, as in the old shader.
+		//While letting go it stays put, so the cut fades out with the trigger. Once the trigger is out it follows again.
+		float Hold_FT = Detect > 0 || PStoredfade_A < 0.01 ? 1.0 - exp(-Fade_Time * 4.0 / ZPD_BnF) : 0.0;
 		float Boundary_Hold = saturate(PStoredfade_B);
-		Boundary_Hold += (Boundary_Keep - Boundary_Hold) * CallFT;
+		Boundary_Hold += (Boundary_Keep - Boundary_Hold) * Hold_FT;
 
 		//[0][0] the trigger | [0][1] the ZPD kept | the rest is free.
 		return float3x3(float3(NaN_Guard(PStoredfade_A + (Detect - PStoredfade_A) * CallFT, Detect), NaN_Guard(Boundary_Hold, Boundary_Keep), 0),
@@ -5490,12 +5492,7 @@ uniform int SuperDepth3D <
 	#endif
 	, out float2 DM_Out : SV_Target0 , out float2 Color_Out : SV_Target1)
 	{
-		float3x3 PD = PrepDepth(texcoord, true);
-		float4 DM = float4(PD[0][0],PD[0][1],0,PD[1][1]);
-		float R = DM.x, G = DM.y, B = DM.z, Auto_Scale = 1;
-		float SP_Min = Set_Pop_Min().y, Select_Min_LvL_Trigger = 0;float3 Level_Control = DS_X;
-
-		//Fade Storage
+		//Fade Storage. DX9 and DX10 run it first, so less is held in registers while it runs.
 		#if DX9_DX10_Toggle
 		float3x3 Fade_Pass = float3x3(0,0,0, 0,0,0, 0,0,0);
 		float2 Fade_C = pix * 3.0;//C_Size
@@ -5504,6 +5501,13 @@ uniform int SuperDepth3D <
 			Fade_Pass = Fade(texcoord); //[0][0] = 0 | [0][1] = 1 | [0][2] = 2
 						 				//[1][0] = 3 | [1][1] = 4 | [1][2] = 5
 										//[2][0] = N | [2][1] = 6, Mod_Z stores it | [2][2] = 0
+		#endif
+		float3x3 PD = PrepDepth(texcoord, true);
+		float4 DM = float4(PD[0][0],PD[0][1],0,PD[1][1]);
+		float R = DM.x, G = DM.y, B = DM.z, Auto_Scale = 1;
+		float SP_Min = Set_Pop_Min().y, Select_Min_LvL_Trigger = 0;float3 Level_Control = DS_X;
+
+		#if DX9_DX10_Toggle
 		float2 Min_Trim = float2(SP_Min,WZPD_and_WND.w);
 		#else
 		//Every pixel needs [0][0] and [1][1].
@@ -8548,7 +8552,7 @@ uniform int SuperDepth3D <
 		//The source in this tile or the ones beside it that lands here, from 4 starting shifts
 		float Left_X = Info.y - MW_TILE * pix.x, Right_X = Info.y + 2.0 * MW_TILE * pix.x, Best = 0.0;
 		float4 Starts = float4(Info.z, Info.w, (Info.z + Info.w) * 0.5, MW_Shift(float2(Out_X, Out_Y)));
-		[unroll]
+		[loop]
 		for(int c = 0; c < 4; c++)
 		{
 			float Src_X = Out_X - Info.x * Starts[c];
