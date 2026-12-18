@@ -77,9 +77,10 @@
       SuperDepth3D the exact numbers instead of leaving it to work them out from
       the image.
     </p>
+    <p>Current version: <strong>v29</strong>, for SuperDepth3D v6.1.2.</p>
     <div class="actions">
-      <a class="btn primary" href="https://discord.gg/W2f7YhX">Get it on Discord</a>
-      <a class="btn" href="gpu-selector.html">Or use GPU Selector</a>
+      <a class="btn primary" href="gpu-selector.html">Get it with GPU Selector</a>
+      <a class="btn" href="#whats-new">What's new</a>
     </div>
   </header>
 
@@ -89,17 +90,19 @@
       <h2>How to get it</h2>
     </div>
     <div class="card-body">
-      <p class="lead">There are two ways, and both are free.</p>
-      <div class="row">
+      <p class="lead">The add-on comes with GPU Selector, and it is free.</p>
+      <ol class="steps">
+        <li>In GPU Selector, open the <strong>Mods</strong> tab (press 5).</li>
+        <li>On the <strong>ReShade</strong> card, set Build Type to <strong>Full Add-on Support</strong>, then click <strong>Download ReShade</strong>.</li>
+        <li>Turn on <strong>Inject Mode</strong> (the syringe button on the ReShade card).</li>
+        <li>Click <strong>Deploy</strong> on the <strong>Depth3D</strong> card. This installs the add-on too.</li>
+        <li>Start the game with <strong>Launch</strong> in GPU Selector and press <strong>Home</strong>. <strong>Generic Depth Mod</strong> is listed in the <strong>Add-ons</strong> tab.</li>
+      </ol>
+      <p style="margin-top:18px">GPU Selector adds the add-on to every Inject Mode launch and turns off ReShade's built-in Generic Depth for you, so the two never fight. To update, press <strong>Get Latest Enhanced Generic Depth</strong> in GPU Selector.</p>
+      <div class="row" style="margin-top:15px">
         <div class="label">
-          <div class="name">Through GPU Selector</div>
-          <div class="desc">Turn on Inject Mode on the ReShade card, then deploy the Depth3D card and the add-on comes with it. GPU Selector adds it to every launch and turns off ReShade's built-in Generic Depth for you at the same time. This is the easy route. A ReShade installed into the game folder with the setup wizard doesn't get it; see <a href="gpu-selector.html">GPU Selector</a> for the steps.</div>
-        </div>
-      </div>
-      <div class="row">
-        <div class="label">
-          <div class="name">From the Discord</div>
-          <div class="desc">Ask in the Depth3D Discord and you will be pointed at the current build. Put it next to the game's exe, alongside the ReShade DLL.</div>
+          <div class="name">Installing by hand</div>
+          <div class="desc">Right-click the <strong>Enhanced Generic Depth</strong> button in GPU Selector and pick the download to Desktop option. Put the <code>.addon64</code> (or <code>.addon32</code> for a 32 bit game) next to the game's exe, with the ReShade DLL. Then turn off ReShade's own Generic Depth add-on yourself.</div>
         </div>
       </div>
       <div class="note">
@@ -107,8 +110,76 @@
         <p>You need ReShade with <strong>Full Add-on Support</strong>. The add-on API is not in the standard build, so nothing will load without it.</p>
       </div>
       <div class="actions-inline">
-        <a class="btn primary sm" href="https://discord.gg/W2f7YhX">Join the Discord</a>
-        <a class="btn sm ghost" href="gpu-selector.html">Get GPU Selector</a>
+        <a class="btn primary sm" href="gpu-selector.html">Get GPU Selector</a>
+        <a class="btn sm ghost" href="https://discord.gg/W2f7YhX">Join the Discord</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="whats-new">
+    <div class="card-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 2l2.9 6.9L22 10l-5.5 4.7L18.2 22 12 18.3 5.8 22l1.7-7.3L2 10l7.1-1.1z"/></svg>
+      <h2>What's new</h2>
+      <span class="spacer"></span>
+      <span class="badge silver">v29</span>
+    </div>
+    <div class="card-body">
+      <h3>v29</h3>
+      <ul class="plain">
+        <li><strong>MSAA depth in DX11.</strong> Games that draw into a multisampled (MSAA) depth buffer now give the full depth. Turn on <strong>Targets the multisampled buffer if it is available</strong>.</li>
+        <li><strong>ReShade 6.9.</strong> The add-on's settings were missing in ReShade 6.9. They show again.</li>
+        <li><strong>Index clear operations starting with the last one</strong>, for games where the number of clears changes.</li>
+        <li>Less work per frame.</li>
+      </ul>
+      <h3>16 Dec update (still v29)</h3>
+      <ul class="plain">
+        <li><strong>MSAA depth in Vulkan</strong>, for games where ReShade cannot read it on its own. Turn on the same setting and restart the game.</li>
+        <li>Fixed a crash after loading screens in DX9, DX10, DX11 and OpenGL games.</li>
+        <li>Fixed the depth kept during loading screens in DX12 and Vulkan games.</li>
+        <li>The values to avoid in the filter are now kept after a restart.</li>
+      </ul>
+      <p style="margin-top:15px">Press <strong>Get Latest Enhanced Generic Depth</strong> in GPU Selector to get it.</p>
+    </div>
+    <div class="card-body sep">
+      <h3>v28</h3>
+      <ul class="plain">
+        <li><strong>Share the fit with every shader</strong> (under Depth Buffer Fit). See <a href="#other-shaders">Depth for other shaders</a> below.</li>
+        <li><strong>Mesh shader draws</strong> are counted in the buffer list.</li>
+        <li><strong>Auto (hand before clear)</strong> in Weapon hand (WDEPTH) detection, for games that draw the weapon hand before the world's only clear.</li>
+        <li><strong>GDM time per frame</strong> shows how long the add-on takes each frame.</li>
+      </ul>
+      <h3>v27</h3>
+      <ul class="plain">
+        <li><strong>RTX Remix games</strong> are supported, like Half-Life 2 RTX and Portal with RTX.</li>
+        <li><strong>Sentinel.ini</strong> for your own settings per game.</li>
+        <li>Games that needed a special workaround now work with normal settings from their profiles.</li>
+        <li>New settings for hard games, all off unless a game's profile turns them on.</li>
+      </ul>
+      <div class="actions-inline">
+        <a class="btn sm" href="https://github.com/BlueSkyDefender/Depth3D/wiki/Generic-Depth-Mod">Full notes on the wiki</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="other-shaders">
+    <div class="card-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 12l10 5 10-5"/><path d="M2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg>
+      <h2>Depth for other shaders</h2>
+    </div>
+    <div class="card-body">
+      <p class="lead">The exact depth fit is not only for SuperDepth3D.</p>
+      <p>Some games draw into a depth buffer that is bigger than the screen. Then depth based shaders, like ambient occlusion or depth of field, do not line up with the picture. There are two ways the fit reaches them.</p>
+      <div class="row" style="margin-top:15px">
+        <div class="label">
+          <div class="name">Share the fit with every shader (add-on, v28)</div>
+          <div class="desc">Under <strong>Depth Buffer Fit</strong> in the add-on. Every shader gets depth that is already fitted to the part of the screen the game draws, so shader packs that do not use ReShade.fxh get the right depth too. Works in DX10, DX11, DX12 and Vulkan.</div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <div class="name">Auto Depth (GPU Selector)</div>
+          <div class="desc">With the add-on installed, GPU Selector adds the exact depth fit to the injector's ReShade.fxh, so other depth shaders line up. It also sets Normal or Reversed depth per game from Overwatch. Your own settings always win: change the depth settings by hand and GPU Selector leaves them alone.</div>
+        </div>
       </div>
     </div>
   </section>
@@ -136,6 +207,21 @@
         value you tune by hand, one per game. The add-on can supply a second depth
         buffer holding only the hand, so there is nothing to tune.
       </p>
+
+      <h3>Settings for each game</h3>
+      <p>
+        Some games need the add-on set up a certain way. Those settings ship with the
+        shaders in <strong>Sentinel.fxh</strong>, and the add-on applies them the first
+        time you start the game. <strong>Restore Sentinel defaults</strong> in the add-on's
+        settings applies them again. To set a game your own way, put a
+        <strong>Sentinel.ini</strong> next to Sentinel.fxh.
+      </p>
+
+      <h3>Depth in games with MSAA</h3>
+      <p>
+        Games that draw into a multisampled (MSAA) depth buffer can lose parts of the
+        depth, like hair. The add-on can now read that buffer in DX11, DX12 and Vulkan.
+      </p>
     </div>
   </section>
 
@@ -143,24 +229,24 @@
     <div class="card-head">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
       <h2>The two shader switches</h2>
-      <span class="sub">ReShade preprocessor definitions</span>
+      <span class="sub">Set by the add-on</span>
     </div>
     <div class="card-body">
+      <p>The add-on sets these two switches in the shader for you. They are no longer in ReShade's Preprocessor Definitions, so there is nothing to set by hand.</p>
       <table class="spec">
         <tr>
           <th class="key">GDM_DEPTH_AUTOFIT</th>
           <td>
-            On by default, and safe to leave alone. It takes the exact viewport
-            numbers from the add-on. Without the add-on it does nothing at all, so
-            it cannot break anything. Not available on DirectX 9.
+            Takes the exact viewport numbers from the add-on. The add-on turns it on
+            while <strong>Take over depth fit (exact)</strong> is on, under Depth Buffer
+            Fit. Without the add-on nothing changes. Not available on DirectX 9.
           </td>
         </tr>
         <tr>
           <th class="key">GDM_WEAPON_DEPTH</th>
           <td>
-            Off by default. Turn it on only when the add-on is supplying a weapon
-            buffer for your game. With it on, the weapon hand cutoff value stops
-            mattering.
+            The add-on turns it on only when it is supplying a weapon buffer for your
+            game. With it on, the weapon hand cutoff value stops mattering.
           </td>
         </tr>
       </table>
@@ -192,7 +278,25 @@
       <div class="row">
         <div class="label">
           <div class="name">Weapon hand looks wrong</div>
-          <div class="desc">The add-on has no weapon buffer for that game. Set GDM_WEAPON_DEPTH back to 0 and use the normal weapon hand settings.</div>
+          <div class="desc">The add-on's weapon buffer does not fit that game. In the add-on's <strong>Generic Weapon Depth</strong> settings, set <strong>Weapon hand (WDEPTH) detection</strong> to <strong>Off</strong> and use the normal weapon hand settings.</div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <div class="name">The wrong depth buffer gets picked</div>
+          <div class="desc">If <strong>Disable restrictions</strong> is on, turn it off first. Then use <strong>Restore Sentinel defaults</strong>, in case your settings drifted from the game's profile.</div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <div class="name">Things are missing from the depth, like hair</div>
+          <div class="desc">This can happen in a game with MSAA on. Turn on <strong>Targets the multisampled buffer if it is available</strong> in the add-on's settings (DX11, DX12 and Vulkan; restart a Vulkan game after). On DX9 use <strong>DX9 MSAA Depth (Replay)</strong>. If that does not help, turn MSAA off in the game.</div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">
+          <div class="name">The add-on's settings are missing in ReShade 6.9</div>
+          <div class="desc">Update the add-on to v29: press <strong>Get Latest Enhanced Generic Depth</strong> in GPU Selector.</div>
         </div>
       </div>
       <div class="actions-inline">

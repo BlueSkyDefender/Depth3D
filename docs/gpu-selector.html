@@ -63,7 +63,7 @@
     Licensing
   </a>
   <span class="spacer"></span>
-  <span class="statuschip"><span class="dot ok"></span>GPU Selector v1.3.5</span>
+  <span class="statuschip"><span class="dot ok"></span>GPU Selector v1.3.6</span>
 </nav>
 
 <main id="main">
@@ -112,6 +112,67 @@
       <div class="note">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
         <p><strong>Already installed ReShade into the game with the wizard?</strong> That is a separate ReShade and it doesn't get GDM. When you launch the game, GPU Selector asks: pick <strong>Take Over This Launch</strong> to use GPU Selector's ReShade with Depth3D. Yours is set aside and put back when the game closes. Leave GPU Selector open while you play.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="whats-new">
+    <div class="card-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 2l2.9 6.9L22 10l-5.5 4.7L18.2 22 12 18.3 5.8 22l1.7-7.3L2 10l7.1-1.1z"/></svg>
+      <h2>What's new</h2>
+      <span class="spacer"></span>
+      <span class="badge silver">v1.3.6</span>
+    </div>
+    <div class="card-body">
+      <h3>v1.3.6</h3>
+      <ul class="plain">
+        <li><strong>Signed.</strong> GPU Selector, its installer and its injectors are now signed, so Windows knows who made them.</li>
+        <li><strong>Mod managers.</strong> Start a game through Mod Organizer 2, Vortex, Reloaded-II and more, and still add ReShade (right-click a game, <strong>Set Launcher...</strong>). <strong>Play Vanilla</strong> starts it once without the mod manager.</li>
+        <li><strong>4 GB Memory</strong> and <strong>Memory Fix</strong> for 32 bit games, so ReShade does not run out of memory (click the game's icon).</li>
+        <li><strong>Inject Mode:</strong> ReShade gets into fast starting games every time. <strong>Quick Inject</strong> (a small arrow at the top left) switches inject modes. <strong>Always Launch Without ReShade</strong> is on the right-click menu. <strong>Overlay Guard</strong> keeps the Discord overlay out of Vulkan and OpenGL games, where it can crash them.</li>
+        <li><strong>Translation layers</strong> (DXVK, VKD3D-Proton, dgVoodoo2, WineD3D, Zink) now check for new versions by themselves, like the ReShade card.</li>
+        <li><strong>Running windows:</strong> one click for <strong>Normal</strong>, <strong>Borderless Fullscreen</strong> or <strong>Borderless, Same Size</strong>, plus <strong>Pin on Top</strong> and <strong>Lock Cursor</strong>.</li>
+        <li><strong>Background Programs</strong> such as browsers and chat apps can use another card, so your main card stays free for games.</li>
+        <li>Much faster game scans, and far fewer games show the wrong DirectX version.</li>
+        <li>The <strong>book</strong> at the bottom left opens the guides.</li>
+      </ul>
+      <div class="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <p><strong>Rescan your games once after updating.</strong> Steam changed its game info files in December 2026. Without a rescan, Steam games can get the wrong exe or the wrong icon.</p>
+      </div>
+    </div>
+    <div class="card-body sep">
+      <h3>v1.3.5</h3>
+      <ul class="plain">
+        <li>RTX Remix games, like Portal RTX and Half-Life 2 RTX, now get ReShade in Inject Mode.</li>
+        <li>DX12 games like Abiotic Factor get ReShade every time in Inject Mode.</li>
+        <li>Right-click <strong>Launch</strong> to save a game's Inject Mode, so next time it is one click.</li>
+        <li>Click the <strong>[HDR]</strong> tag to switch between off, HDR and Auto[HDR].</li>
+      </ul>
+      <div class="actions-inline">
+        <a class="btn sm" href="https://blueskydefender.github.io/GPUSelector/">Guides for every feature</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="auto-depth">
+    <div class="card-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 12l10 5 10-5"/><path d="M2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg>
+      <h2>Auto Depth for other shaders</h2>
+      <span class="spacer"></span>
+      <span class="badge silver">New</span>
+    </div>
+    <div class="card-body">
+      <p class="lead">Your other depth shaders get the right depth too.</p>
+      <p>With Depth3D or GDM installed, GPU Selector also helps other ReShade shaders that use depth, like ambient occlusion and depth of field. Before each launch it sets up the injector's ReShade.fxh:</p>
+      <ol class="steps" style="margin-top:15px">
+        <li><strong>Normal or Reversed depth per game</strong>, from the game's Overwatch profile. Games with no profile keep ReShade's default.</li>
+        <li><strong>The exact depth fit</strong> (with GDM only), so depth lines up when a game draws into a bigger depth buffer than the screen.</li>
+        <li><strong>Your settings win.</strong> Change the depth settings by hand and GPU Selector leaves them alone.</li>
+      </ol>
+      <div class="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <p>For shader packs that do not use ReShade.fxh, turn on <strong>Share the fit with every shader</strong> in the GDM add-on. See <a href="generic-depth-mod.html#other-shaders">Generic Depth Mod</a>.</p>
       </div>
     </div>
   </section>
@@ -186,7 +247,7 @@
       <div class="row">
         <div class="label">
           <div class="name">Translation layers</div>
-          <div class="desc">DXVK, VKD3D-Proton, dgVoodoo2, WineD3D and Zink. When Overwatch says a game needs DXVK or dgVoodoo2, this is where you get it.</div>
+          <div class="desc">DXVK, VKD3D-Proton, dgVoodoo2, WineD3D and Zink. When Overwatch says a game needs DXVK or dgVoodoo2, this is where you get it. If Depth3D shows no depth in a dgVoodoo2 game, set Depth buffers to <strong>Force 24 bit as min</strong> in dgVoodoo2 (DirectXExt tab).</div>
         </div>
       </div>
       <div class="row">
@@ -207,7 +268,7 @@
       <table class="spec">
         <tr><th>System</th><td>Windows 10 or later, 64 bit. Linux users run it under Wine, with <code>GPUSelector-Linux.run</code>.</td></tr>
         <tr><th>Also needs</th><td>The WebView2 runtime, already installed on most Windows 10 and 11 systems.</td></tr>
-        <tr><th>Windows Defender</th><td>Defender wrongly flagged v1.3.2. Use v1.3.3 or newer.</td></tr>
+        <tr><th>Windows Defender</th><td>Defender wrongly flagged v1.3.2. Use v1.3.3 or newer. From v1.3.6, GPU Selector is signed.</td></tr>
         <tr><th>Author</th><td>BlueSkyDefender.</td></tr>
         <tr><th>Licence</th><td>Personal, non commercial.</td></tr>
       </table>
