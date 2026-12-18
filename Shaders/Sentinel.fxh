@@ -1,7 +1,7 @@
 ////----------------------------------------//
 ///SuperDepth3D Sentinel Profile Automation///
 //----------------------------------------////
-// Sentinel v1.0.3
+// Sentinel v1.0.4
 //---------------------------------------SENTINEL----------------------------------------//
 // Overwatch covers the position and Recon scouts ahead. Sentinel holds the post and     //
 // stands watch over the Generic Depth Mod Add-on for as long as the game runs.          //
@@ -765,3 +765,7 @@ Game=Last Labyrinth (Fix Transparency in the future)
 UseAspectRatioHeuristics=2
 TargetMSAA=1
 SkipSquareBuffers=1
+
+[0x000819E0]
+Game=Crow Country
+UseAspectRatioHeuristics=2

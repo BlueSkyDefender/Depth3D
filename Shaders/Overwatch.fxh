@@ -1,7 +1,7 @@
 ////----------------------------------------//
 ///SuperDepth3D Overwatch Automation Header///
 //----------------------------------------////
-#define OVERWATCH "Overwatch v5.1.4\n"
+#define OVERWATCH "Overwatch v5.1.5\n"
 //---------------------------------------OVERWATCH---------------------------------------//
 // If you are reading this stop. Go away and never look back. From this point on if you  //
 // still think it's is worth looking at this..... Then no one can save you or your soul. //
@@ -19518,36 +19518,147 @@ static const int Temp_Smart_Convergence_D = 0;          //Temp Bool for Smart Co
 	#define NFM 1
 	#define DSW 1
 #elif (App == 0x819E0 ) //Crow Country
-	#define DA_W 1                                 // Set Linearization
-	#define DB_X 1                                 // Flip
-	#define DA_X 0.025                             // ZPD
-	#define DA_Y 1250.0                            // Near Plane Adjustment
-	#define DS_Y 2                                 // Linearization Offset affects only distance if true
-	#define DB_Z 0.050                             // Auto Depth Protection
-	
+	/////////////////////////////////////////
+	#define G_Info "Crow Country | AppID 0x819E0 Steam \n"
+	#define G_Note "Note: Crow Country renders with DirectX 11.\n" \
+	               "\n" \
+	               "Note: Generic Depth Mod Add-on Settings:\n" \
+	               "[Multiples of resolution    v] Aspect ratio heuristic.\n" \
+	               "\n" \
+	               "The Generic Depth Mod add-on is needed. You can get it from the GPU Selector app.\n" \
+	               "\n" \
+	               "Discord:\n" \
+	               "You can always seek help at https://discord.gg/W2f7YhX .\n"
+	//#define SMSBT 1                               // 16x10 Stretch Mode
+	//#define SBTDA 1                               // 16x10 Disable Adjustments
+
+	#define DS_Z 0                                  // Set View Mode
+	#define DA_W 1                                  // Set Linearization
+	#define DB_X 1                                  // Flip
+	#define DA_X 0.025                              // ZPD
+	//#define DHH_W 0.5                             // Smart Convergence
+	//#define DF_Y 0.020                            // Separation
+	#define DA_Y 1300.0                             // Near Plane Adjustment
+	//#define DA_Z -0.5                             // Linearization Offset X
+	//#define DII_W 0.125                           // Linearization Offset Y
+	#define DS_Y 2                                  // Linearization Offset affects only distance if true
+	#define DB_Z 0.050                              // Auto Depth Protection
+
 	// New Method for MeshWarp3D
-	#define DE_X 1                                 // ZPD Boundary
-	#define DE_Z 0.375                             // Speed that Boundary is Enforced
-	#define ZPB 0.0                                // ZPD Boundary
-	#define WND 1.5                                //World Near pushes depth in and adjusts perspective to match.
-	#define DG_W -0.25                             // Shift Boundary Out of screen 0.5 and or In screen -0.5
+	#define DE_X 1                                  // ZPD Boundary
+	#define DE_Z 0.375                              // Speed that Boundary is Enforced
+	#define ZPB 0.0                                 // ZPD Boundary
+	#define WND 1.5                                 // World Near pushes depth in and adjusts perspective to match.
+	//#define EGB 1                                 // Edge Guard weakens the edge detection, like the original version when the feature was added
+	//#define DMM 1                                 // Detect More Mode
+	#define DG_W -0.25                              // Shift Boundary Out of screen 0.5 and or In screen -0.5
 	//
 	
 	// Original Method - Phased out in the new shader
-	//#define DE_Y 0.750                           // Set ZPD Boundary Level Zero
-	//#define OIL 1                                // Set how many levels RE_Fix uses: 0 | 1 | 2 | 3. If 1, OIF and DI_W are float2(0,0)
-	//#define OIF float2(0.5,0.25)                 // Fix enables if Value is > 0.0
-	//#define DI_W float2(1.0,2.5)                 // Like Shift Boundary DG_W, but 0 to inf
+	//#define DE_Y 0.700                            // Set ZPD Boundary Level Zero
+	//#define OIL 4                                 // Set How many Levels
+	//#define OIF 0.5                               //Fix enables if Value is > 0.0
+	//#define DI_W 4.5
+	//#define DKK_W float2(0.125,5.0)               //XY
 	//
 	
-	#define DF_Z 0.15                              // Set the Balance
-	#define DL_Y 1.25                              // De-Artifact only works on some view modes and costs performance
-	#define DL_Z 0.5                               // Compat Power
+	//#define CWH 12                                // ZPD Weapon Hand Consideration for masking: 0 Off | 1 Full | 2 Half (right screen mask). Not for use with Weapon Profiles.
+	//#define WBA 2.5                               // ZPD Weapon Boundary Alt Adjust power for CWH
+	//#define FTM 4                                 // Fast Trigger Mode: if enabled, Level 1 and above switch instantly.
+	//#define DG_Z 0.025                            // Min: weapon hands that are part of the world, with Auto and Trim
+	//#define DS_X float3(0.025,0,1)                // Min Weapon bit only triggers when an OIL level is set; set here on .y
+	//#define DE_W 0.5                              // Auto
+	//#define DI_Z 0.050                            // Trim
+	//#define DF_W float4(0.0001,0.0,0.0,0.025)     // Edge & Scale
+	//#define MED 1                                 // Mask Edge In Depth
+	//#define EDU 1                                 // Elevate Detectors Up affects ZPD
+	//#define TMD 1
+	//#define ASA 0                                 // Auto Depth Scaling
+	//#define PLS 3                                 // Performance Level Selection
+
+	#define DF_Z 0.15                               // Set the Balance
+	#define DL_Y 1.25                               // De-Artifact only works on some view modes and costs performance
+	//#define DB_Y 0.50                             // Affects De-Artifact, -1 to 1. Leave at 0 most of the time; 1 takes depth into account
+	#define DL_Z 0.5                                // Compat Power
+	// May turn this on all the time in InfiColor Mode
+	//#define DI_Y 0.5                              //Boost Mode Pop Level Adjuster 0 - 1
+
+	//Letter Box Correction Offsets With X & Y
+	//#define LBC 5                                 //Letter Box Correction
+	//#define LBS 2                                 //Letter Box Sensitivity
+	//#define LBR 2                                 //Letter Box Reposition
+	//#define LBE 2                                 //Letter Box Elevation
+	//#define LBI 1                                 //Letter Box Invert X
+	//#define LBD 3                                 //Letter Box Direction
+	//#define LBL 4                                 //Letter Box Center Mip Level 0-4
+	//#define DH_Z 0.256                            //Pos offset X
+	//#define DH_W -0.239                           //Pos offset Y
+	//Letter Box Masking with size adjust: 1 = top and bottom, 2 = left and right
+	//#define LBM 1
+	//#define DI_X 0.885
+
+	//#define WMM 1                                 // Weapon Mix Mode
+	//#define WSM 8                                 // Weapon Setting Mode
+	//#define DB_W 2                                // Weapon Profile
+	//#define DT_W float2(0.015,0.025)              // WH scale and cutoff
+	//#define DF_X float2(0.001,0.125)              // ZPD Weapon Boundaries Level 1 and Level 2
+	//#define DJ_W -0.05                            // Weapon Depth Limit Location 1
+	//#define DS_W 0.125                            // Weapon Depth Limit Location 2
+	//#define AWZ 1                                 // Anti-Weapon Hand Z-Fighting: -1 shifts slightly right, 1 is center
+
+	//#define AJM 1                                 //Anti-Jitter Mode 0 | 1 | 2 | 3 | 4
+	//#define RSV 1                                 //Reconstruction Set Value 0 | 1
+
+	//Alpha UI
+	//#define DMM_W float4(1,13,0,0)                //UI Toggle ON/OFF | Type | Null | Null
+	//#define ASU 0                                 //Stencil's Contribution
+	//#define AIM 1                                 //Alpha Isolation Mode
+	//#define RCI 0                                 //Read controller inputs: 0 and 1 for now (RT only)
+	//#define UIF 1                                 //Disable Alpha UI When FS
+	//#define UIL 0                                 //Disable Alpha UI When LB
+	//#define UIB 1                                 //Set upper bound on UI
+	//#define UFC 1.0                               //Set For Finer Mips
+
+	//#define ASU 1                                 //Stencil's Contribution
+	//#define AIM 0                                 //Alpha Isolation Mode
+
+	//#define FPS 2                                 // FPS Focus Settings
+	//#define DK_X 2                                //Trigger Type
+	//#define DK_Y 0                                //Eye Selection
+	//#define WRP 8                                 //Weapon Reduction Power
+	//#define DK_Z 2                                //World Reduction Power
+	//#define DK_W 5                                //Set Shift Speed
+	//#define WZD 1                                 //Weapon Zoom Detection
+
+	//HUD Mode Trigger
+	//#define HMT 1
+	//#define HMC 0.5
+	//#define HMD 0.350
+
+	//Barrel Distortion Fix k1 k2 k3 and Zoom
+	//#define BDF 1
+	//#define DC_X 0.00
+	//#define DC_Y 0.25
+	//#define DC_Z 0.375
+	//#define DC_W -0.165
+
 	//Smooth Mode
-	#define DL_X 0.9                               //SM Tune Limit
+	#define DL_X 0.9                                //SM Tune Limit
+	//#define DM_X 4                                //SM HQ Tune Power       - Will be made global
+	//#define DAA_W 1                               //Warp/Halo Masking Type
+	//#define HNR 1                                 //Halo Near Reduction for anything near the player
+	//#define DM_Y 1                                //SM HQ VRS Limit
+	//#define PLS 1                                 //SM HQ Trigger
+	//#define NDW 1
 	#define PEW 1
 	#define NFM 1
+	//#define NDG 1
 	#define DSW 1
+	//#define DRS 1
+	//#define DAA 1
+	//#define FOV 1
+	//#define ARW 1
+	//#define DFW 1
 #elif (App == 0x8CD23575 ) //Dark Souls: Remastered
 	#define DA_X 0.025                                    // ZPD
 	#define DA_Y 125.0                                    // Near Plane Adjustment
@@ -23928,6 +24039,7 @@ static const int Temp_Smart_Convergence_D = 0;          //Temp Bool for Smart Co
 #elif (App == 0x803B6FC7 ) //Lunacid: Tears of the Moon
 	#define G_Info "Lunacid Tears of the Moon: AppID 0x803B6FC7\n" //Will now be added to every profile at the end.
 	#define G_Note "Note: This game ships with dgVoodoo2 already.\n" \
+	               "In dgVoodoo's Control Panel, DirectXExt tab, set Depth buffers to Force 24 bit as min.\n" \
 	               "You need to enable both copy options in the Generic Depth Mod add-on.\n" \
 	               "Also set the game resolution to your native resolution.\n" \
 	               "You should use the Generic Depth Mod.\n"
@@ -25676,7 +25788,7 @@ static const int Temp_Smart_Convergence_D = 0;          //Temp Bool for Smart Co
 	#define DB_Z 0.025                              // Auto Depth Protection
 
 	// New Method for MeshWarp3D
-	#define DE_X 1                                  // ZPD Boundary
+	#define DE_X 4                                  // ZPD Boundary
 	#define DE_Z 0.375                              // Speed that Boundary is Enforced
 	#define ZPB 0.125                               // ZPD Boundary
 	#define WND 0.5                                 // World Near pushes depth in and adjusts perspective to match.
